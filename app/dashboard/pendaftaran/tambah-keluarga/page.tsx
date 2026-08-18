@@ -26,6 +26,7 @@ interface AnggotaKeluarga {
   pendidikan_terakhir: string;
   pekerjaan: string;
   status_kawin: string;
+  tanggal_kawin: string; // <-- Tambahan field Tanggal Kawin
   status_hubungan_keluarga: string;
   nama_ayah: string;
   nama_ibu: string;
@@ -513,6 +514,7 @@ export default function InputKeluargaPage() {
       pendidikan_terakhir: '',
       pekerjaan: '',
       status_kawin: 'KAWIN',
+      tanggal_kawin: '', // <-- Tambahan default kosong
       status_hubungan_keluarga: 'KEPALA KELUARGA',
       nama_ayah: '',
       nama_ibu: '',
@@ -544,6 +546,7 @@ export default function InputKeluargaPage() {
         pendidikan_terakhir: '',
         pekerjaan: '',
         status_kawin: 'BELUM KAWIN',
+        tanggal_kawin: '', // <-- Tambahan default kosong
         status_hubungan_keluarga: 'ANAK',
         nama_ayah: '',
         nama_ibu: '',
@@ -931,6 +934,17 @@ export default function InputKeluargaPage() {
                       <option value="CERAI HIDUP">CERAI HIDUP</option>
                       <option value="CERAI MATI">CERAI MATI</option>
                     </select>
+                  </div>
+
+                  {/* INPUT TANGGAL KAWIN */}
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Tanggal Kawin</label>
+                    <input
+                      type="date"
+                      value={item.tanggal_kawin}
+                      onChange={(e) => handleAnggotaChange(index, 'tanggal_kawin', e.target.value)}
+                      className="w-full p-2 border border-gray-300 rounded text-xs bg-white"
+                    />
                   </div>
 
                   <div>
